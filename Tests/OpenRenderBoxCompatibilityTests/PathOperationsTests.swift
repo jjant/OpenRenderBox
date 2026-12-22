@@ -4,7 +4,7 @@
 
 import Testing
 
-#if canImport(CoreGraphics) && (OPENRENDERBOX_CF_CGTYPES || OPENRENDERBOX_COMPATIBILITY_TEST)
+#if canImport(Darwin)
 import CoreGraphics
 import Foundation
 
@@ -179,7 +179,7 @@ struct PathOperationsTests {
         let path = lhs.interpolated(to: rhs, fraction: 0.25)
         lhs.release()
         rhs.release()
-        struct Result { var width: CGFloat = 0; var cap: Int32 = -1; var dash: [CGFloat] = []; var child = ORBPath.empty }
+        struct Result { var width: CGFloat = 0; var cap: CGLineCap = .butt; var dash: [CGFloat] = []; var child = ORBPath.empty }
         var result = Result()
         #expect(path.applyShape(allowLine: true, info: &result) { info, type, shape in
             if type == .stroked {
@@ -194,23 +194,24 @@ struct PathOperationsTests {
         path.release()
         defer { result.child.release() }
         #expect(result.width == 1.5)
-        #expect(result.cap == 2)
+        #expect(result.cap == .square)
         #expect(result.dash == [3, 5, 7])
         #expect(result.child.boundingRect == CGRect(x: 1.5, y: 2.5, width: 15, height: 25))
     }
 
     @Test
-    func serializedRectUsesCompatibleWireFormat() {
+    func serializedRectUsesCompatibleWireFormat() throws {
         let path = ORBPath(rect: CGRect(x: 1, y: 2, width: 10, height: 20), transform: nil)
         defer { path.release() }
-        let data = path.data as Data
+        let data = try #require(path.data) as Data
         #expect(data == Data([0x1a, 1, 5, 0x12, 0x10, 0, 0, 0x80, 0x3f, 0, 0, 0, 0x40, 0, 0, 0x20, 0x41, 0, 0, 0xa0, 0x41]))
         let copy = ORBPath(data: data as CFData)
         defer { copy.release() }
         #expect(copy.isEqual(to: path))
         #expect(path.debugDescription as String == "RBPath:\n  rect 1 2 10 20\n")
         let fractional = ORBPath(rect: CGRect(x: 0.1, y: 0.2, width: 10.3, height: 20.4), transform: nil)
-        let decoded = ORBPath(data: fractional.data)
+        let fractionalData = try #require(fractional.data)
+        let decoded = ORBPath(data: fractionalData)
         fractional.release()
         defer { decoded.release() }
         #expect(pathElements(decoded) == [PathElementRecord(element: 5, points: [CGFloat(Float(0.1)), CGFloat(Float(0.2)), CGFloat(Float(10.3)), CGFloat(Float(20.4))])])

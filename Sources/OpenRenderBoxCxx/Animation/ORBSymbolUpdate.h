@@ -16,6 +16,8 @@
 
 ORB_ASSUME_NONNULL_BEGIN
 
+ORB_IMPLICIT_BRIDGING_ENABLED
+
 typedef ORB_OPTIONS(uint32_t, ORBSymbolUpdateFlags) {
     ORBSymbolUpdateFlagsSwapAxes = 1 << 0,
     ORBSymbolUpdateFlagsFlipX = 1 << 1,
@@ -63,13 +65,14 @@ ORB_EXPORT ORBSymbolStyle ORBSymbolUpdateLayerStyle(ORBSymbolUpdateLayer layer) 
 ORB_EXPORT NSString * _Nullable ORBSymbolUpdateLayerColorName(ORBSymbolUpdateLayer layer) ORB_SWIFT_NAME(getter:ORBSymbolUpdateLayer.colorName(self:));
 ORB_EXPORT CGColorRef _Nullable ORBSymbolUpdateLayerDefaultColor(ORBSymbolUpdateLayer layer) CF_RETURNS_NOT_RETAINED ORB_SWIFT_NAME(getter:ORBSymbolUpdateLayer.defaultColor(self:));
 // The update owns the returned path. Copy it before the update ends.
-#if OPENRENDERBOX_CF_CGTYPES
 ORB_EXPORT ORBPath ORBSymbolUpdateLayerPath(ORBSymbolUpdateLayer layer, CGAffineTransform *transform, ORBSymbolUpdateLayerFlags flags) ORB_SWIFT_NAME(ORBSymbolUpdateLayer.path(self:transform:flags:));
-#endif
 ORB_EXPORT void ORBSymbolUpdateLayerDraw(ORBSymbolUpdateLayer layer, ORBDrawingState state, ORBColor color, float opacity, ORBBlendMode blendMode, ORBSymbolUpdateLayerFlags flags) ORB_SWIFT_NAME(ORBSymbolUpdateLayer.draw(self:in:color:opacity:blendMode:flags:));
+ORB_EXPORT void ORBSymbolUpdateLayerClip(ORBSymbolUpdateLayer layer, ORBDrawingState state, float alpha, uint32_t mode, ORBSymbolUpdateLayerFlags flags) ORB_SWIFT_NAME(ORBSymbolUpdateLayer.clip(self:in:alpha:mode:flags:));
 
 ORB_EXTERN_C_END
 
 #endif /* ORB_OBJC_FOUNDATION */
+
+ORB_IMPLICIT_BRIDGING_DISABLED
 
 ORB_ASSUME_NONNULL_END

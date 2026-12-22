@@ -9,14 +9,14 @@
 
 #include <OpenRenderBox/ORBBase.h>
 
-#if OPENRENDERBOX_CF_CGTYPES
+#if ORB_TARGET_OS_DARWIN
 
 #include <OpenRenderBox/ORBPath.h>
-#if ORB_TARGET_OS_DARWIN
 #include <CoreGraphics/CoreGraphics.h>
-#endif
 
 ORB_ASSUME_NONNULL_BEGIN
+
+ORB_IMPLICIT_BRIDGING_ENABLED
 
 ORB_EXTERN_C_BEGIN
 
@@ -30,7 +30,7 @@ ORB_EXPORT
 void ORBPathStorageClear(ORBPathStorageRef storage) ORB_SWIFT_NAME(ORBPathStorageRef.clear(self:));
 
 ORB_EXPORT
-void ORBPathStorageAppendElement(ORBPathStorageRef storage, ORBPathElement element, CGFloat const * points, const void * _Nullable userInfo) ORB_SWIFT_NAME(ORBPathStorageRef.append(self:element:points:userInfo:));
+void ORBPathStorageAppendElement(ORBPathStorageRef storage, ORBPathElement element, CGFloat const * _Nullable points, const void * _Nullable userInfo) ORB_SWIFT_NAME(ORBPathStorageRef.append(self:element:points:userInfo:));
 
 ORB_EXPORT
 bool ORBPathStorageAppendPath(ORBPathStorageRef, ORBPath) ORB_SWIFT_NAME(ORBPathStorageRef.append(self:path:));
@@ -50,17 +50,17 @@ bool ORBPathStorageIsSingleElement(ORBPathStorageRef storage) ORB_SWIFT_NAME(get
 ORB_EXPORT
 size_t ORBPathStorageGetBezierOrder(ORBPathStorageRef storage) ORB_SWIFT_NAME(getter:ORBPathStorageRef.bezierOrder(self:));
 
-#if ORB_TARGET_OS_DARWIN
 ORB_EXPORT
 CGRect ORBPathStorageGetBoundingRect(ORBPathStorageRef storage) ORB_SWIFT_NAME(getter:ORBPathStorageRef.boundingRect(self:));
 
 ORB_EXPORT
 CF_RETURNS_NOT_RETAINED
 __nullable CGPathRef ORBPathStorageGetCGPath(ORBPathStorageRef storage) ORB_SWIFT_NAME(getter:ORBPathStorageRef.cgPath(self:));
-#endif
 
 ORB_EXTERN_C_END
 
+ORB_IMPLICIT_BRIDGING_DISABLED
+
 ORB_ASSUME_NONNULL_END
 
-#endif /* OPENRENDERBOX_CF_CGTYPES */
+#endif /* ORB_TARGET_OS_DARWIN */
