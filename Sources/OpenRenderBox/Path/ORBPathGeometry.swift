@@ -526,7 +526,9 @@ func _orbFinishFrame(_ header: _ORBPathRecord, _ records: [_ORBPathRecord]) -> [
         let join = CGLineJoin(rawValue: header.stroke?.lineJoin ?? 0) ?? .miter
         return _orbRecords(path.copy(strokingWithWidth: CGFloat(Float(header.values[0])), lineCap: cap, lineJoin: join, miterLimit: CGFloat(Float(header.values[1]))))
         #else
-        preconditionFailure("Stroke conversion requires CoreGraphics")
+        // Nothing here turns a stroke into its outline. It covers nothing, so a touch goes
+        // through it to what it's drawn over; asking used to stop the program.
+        return []
         #endif
     default:
         preconditionFailure("Unsupported path wrapper")
